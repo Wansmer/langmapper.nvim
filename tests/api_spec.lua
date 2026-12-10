@@ -127,4 +127,18 @@ describe('Langmapper: API', function()
       assert.is_true(has)
     end)
   end
+
+  it('`hack_keymap`: multi-mode mapping keeps its own description in every mode', function()
+    vim.keymap.set({ 'n', 'x', 'o' }, '<leader>q', 'l', { desc = 'My map' })
+    for _, mode in ipairs({ 'n', 'x', 'o' }) do
+      assert.are.equal('My map', vim.fn.maparg('<leader>q', mode, false, true).desc)
+      assert.are.equal('My map LM (translate "<leader>q")', vim.fn.maparg('<leader>й', mode, false, true).desc)
+    end
+  end)
+
+  it('`hack_keymap`: does not modify the opts table passed by the caller', function()
+    local opts = { desc = 'My map' }
+    vim.api.nvim_set_keymap('n', '<leader>w', 'l', opts)
+    assert.are.equal('My map', opts.desc)
+  end)
 end)

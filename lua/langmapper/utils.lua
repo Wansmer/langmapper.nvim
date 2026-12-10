@@ -327,14 +327,11 @@ function M._map_for_layouts(mode, lhs, rhs, opts, map_cb)
   for _, lang in ipairs(c.config.use_layouts) do
     local tr_lhs = M.translate_keycode(lhs, lang)
 
-    if not opts then
-      opts = { desc = M.update_desc(nil, 'translate', lhs) }
-    else
-      opts.desc = M.update_desc(opts.desc, 'translate', lhs)
-    end
-
     if tr_lhs ~= lhs then
-      map_cb(mode, tr_lhs, rhs, opts)
+      -- copy, so the caller's `opts` stay unchanged
+      local tr_opts = vim.tbl_extend('force', {}, opts or {})
+      tr_opts.desc = M.update_desc(tr_opts.desc, 'translate', lhs)
+      map_cb(mode, tr_lhs, rhs, tr_opts)
     end
   end
 end
