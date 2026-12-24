@@ -199,7 +199,7 @@ function M._map_translated_ctrls()
       if not from:find(tr_char, 1, true) then
         local term_keycodes = vim.api.nvim_replace_termcodes(keycode, true, true, true)
         keymap(modes, tr_keycode, function()
-          vim.api.nvim_feedkeys(M.feed_with_count(term_keycodes), 'm', true)
+          vim.api.nvim_feedkeys(M.feed_with_count(term_keycodes), 'mi', true)
         end, { desc = desc })
       end
     end
@@ -235,7 +235,7 @@ end
 
 local function feed_nmap(keys)
   keys = vim.api.nvim_replace_termcodes(keys, true, true, true)
-  vim.api.nvim_feedkeys(M.feed_with_count(keys), 'n', true)
+  vim.api.nvim_feedkeys(M.feed_with_count(keys), 'ni', true)
 end
 
 local function collect_variant_commands(from, to)
